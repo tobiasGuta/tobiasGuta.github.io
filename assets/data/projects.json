@@ -1,8 +1,31 @@
 {
   "owner": "tobiasGuta",
   "source": "github_api",
-  "generated_at": "2026-12-02T05:44:53.339046+00:00",
+  "generated_at": "2026-12-03T10:12:01.772635+00:00",
   "projects": [
+    {
+      "name": "ATLAS-Bridge",
+      "description": "Local multi-agent engineering orchestration with isolated Go and Rust workflows, persistent recovery, and independently verified results.",
+      "html_url": "https://github.com/tobiasGuta/ATLAS-Bridge",
+      "homepage": null,
+      "language": "Go",
+      "topics": [
+        "agent-orchestration",
+        "developer-tools",
+        "go",
+        "linux",
+        "local-first",
+        "rust",
+        "sqlite",
+        "systemd",
+        "workflow-orchestration"
+      ],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-03T03:54:29Z",
+      "fork": false,
+      "archived": false
+    },
     {
       "name": "dorkintel-mcp",
       "description": null,
