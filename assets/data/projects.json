@@ -1,31 +1,8 @@
 {
   "owner": "tobiasGuta",
   "source": "github_api",
-  "generated_at": "2026-12-03T10:12:01.772635+00:00",
+  "generated_at": "2026-12-04T16:58:11.690526+00:00",
   "projects": [
-    {
-      "name": "ATLAS-Bridge",
-      "description": "Local multi-agent engineering orchestration with isolated Go and Rust workflows, persistent recovery, and independently verified results.",
-      "html_url": "https://github.com/tobiasGuta/ATLAS-Bridge",
-      "homepage": null,
-      "language": "Go",
-      "topics": [
-        "agent-orchestration",
-        "developer-tools",
-        "go",
-        "linux",
-        "local-first",
-        "rust",
-        "sqlite",
-        "systemd",
-        "workflow-orchestration"
-      ],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-12-03T03:54:29Z",
-      "fork": false,
-      "archived": false
-    },
     {
       "name": "dorkintel-mcp",
       "description": null,
@@ -416,19 +393,6 @@
       "stargazers_count": 1,
       "forks_count": 0,
       "updated_at": "2026-09-18T13:54:51Z",
-      "fork": false,
-      "archived": false
-    },
-    {
-      "name": "Reconductor",
-      "description": "An automated, distributed security scanning and asset discovery pipeline. The platform chains subdomain discovery, port scanning, HTTP validation, and web crawling with a multi-consumer worker pool running vulnerability scans, aggregating the findings into a centralized database with a real-time TUI dashboard.",
-      "html_url": "https://github.com/tobiasGuta/Reconductor",
-      "homepage": null,
-      "language": "Go",
-      "topics": [],
-      "stargazers_count": 0,
-      "forks_count": 0,
-      "updated_at": "2026-09-13T20:40:57Z",
       "fork": false,
       "archived": false
     },
