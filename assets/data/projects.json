@@ -1,8 +1,21 @@
 {
   "owner": "tobiasGuta",
   "source": "github_api",
-  "generated_at": "2026-12-04T16:58:11.690526+00:00",
+  "generated_at": "2026-12-05T17:11:25.216149+00:00",
   "projects": [
+    {
+      "name": "FoxTrace",
+      "description": "Firefox Digital Forensics ",
+      "html_url": "https://github.com/tobiasGuta/FoxTrace",
+      "homepage": null,
+      "language": "Python",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-05T05:49:18Z",
+      "fork": false,
+      "archived": false
+    },
     {
       "name": "dorkintel-mcp",
       "description": null,
@@ -186,11 +199,11 @@
       "archived": false
     },
     {
-      "name": "h2csmuggler-mod",
-      "description": "HTTP Request Smuggling over HTTP/2 Cleartext (h2c) mod",
-      "html_url": "https://github.com/tobiasGuta/h2csmuggler-mod",
+      "name": "GQLens",
+      "description": "GraphQL Attack Surface Explorer for Burp Suite Community",
+      "html_url": "https://github.com/tobiasGuta/GQLens",
       "homepage": null,
-      "language": "Python",
+      "language": "Kotlin",
       "topics": [],
       "stargazers_count": 1,
       "forks_count": 0,
@@ -199,11 +212,11 @@
       "archived": false
     },
     {
-      "name": "GQLens",
-      "description": "GraphQL Attack Surface Explorer for Burp Suite Community",
-      "html_url": "https://github.com/tobiasGuta/GQLens",
+      "name": "h2csmuggler-mod",
+      "description": "HTTP Request Smuggling over HTTP/2 Cleartext (h2c) mod",
+      "html_url": "https://github.com/tobiasGuta/h2csmuggler-mod",
       "homepage": null,
-      "language": "Kotlin",
+      "language": "Python",
       "topics": [],
       "stargazers_count": 1,
       "forks_count": 0,
