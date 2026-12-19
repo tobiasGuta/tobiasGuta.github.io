@@ -47,7 +47,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             } else if (fieldId === 'security' || fieldId === 'making' || fieldId === 'ai') {
               onNavigate('work');
             } else if (fieldId === 'philosophy') {
-              onNavigate('commonplace');
+              onNavigate('polymath');
             }
           }}
         />
@@ -67,7 +67,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="col-kicker">01 / RESEARCH &amp; BUILD</div>
           <h2 className="col-title">
             <span>Selected work</span>
-            <span style={{ fontSize: '1.1rem', color: 'var(--color-ink-muted)' }}>↗</span>
+            <span className="hover-arrow-diag" aria-hidden="true">↗</span>
           </h2>
           <p className="col-desc">
             Reconductor, security tooling, experiments and things still in progress.
@@ -76,20 +76,20 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
         <div
           className="editorial-column-card"
-          onClick={() => onNavigate('commonplace')}
+          onClick={() => onNavigate('polymath')}
           role="button"
           tabIndex={0}
           onKeyDown={(e) => {
-            if (e.key === 'Enter') onNavigate('commonplace');
+            if (e.key === 'Enter') onNavigate('polymath');
           }}
         >
-          <div className="col-kicker">02 / THINK &amp; LEARN</div>
+          <div className="col-kicker">02 / STUDY &amp; REFERENCE</div>
           <h2 className="col-title">
-            <span>Commonplace book</span>
-            <span style={{ fontSize: '1.1rem', color: 'var(--color-ink-muted)' }}>↗</span>
+            <span>Polymath resources</span>
+            <span className="hover-arrow-diag" aria-hidden="true">↗</span>
           </h2>
           <p className="col-desc">
-            Ideas, reading notes, AI, philosophy and the questions between.
+            Books, papers, talks, and reference links worth returning to.
           </p>
         </div>
 
@@ -105,7 +105,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="col-kicker">03 / PRACTICE &amp; EXPLORE</div>
           <h2 className="col-title">
             <span>Field reports</span>
-            <span style={{ fontSize: '1.1rem', color: 'var(--color-ink-muted)' }}>↗</span>
+            <span className="hover-arrow-diag" aria-hidden="true">↗</span>
           </h2>
           <p className="col-desc">
             CTF writeups, bug bounty learning and reverse-engineering notes.

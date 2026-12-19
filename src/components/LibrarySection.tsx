@@ -45,9 +45,9 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({ onSelectPost }) 
     <section id="library" className="atlas-section" aria-label="The Library">
       <div className="section-head">
         <div className="section-kicker">03 // THE LIBRARY &amp; FIELD REPORTS</div>
-        <h2 className="section-title">Knowledge Archive &amp; Laboratory Logs</h2>
+        <h2 className="section-title">Writeups &amp; Lab Notes</h2>
         <p className="section-subtitle">
-          Methodical notes from capture-the-flag competitions, exploit teardowns, digital forensics investigations, and security architecture.
+          Notes from CTF challenges, security labs, forensics cases, and things I&apos;ve been digging into.
         </p>
       </div>
 
@@ -141,17 +141,9 @@ export const LibrarySection: React.FC<LibrarySectionProps> = ({ onSelectPost }) 
                   <span key={i}>#{tag}</span>
                 ))}
               </div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.72rem',
-                  color: 'var(--color-terracotta)',
-                  letterSpacing: '0.08em',
-                  marginTop: '0.75rem',
-                  textTransform: 'uppercase',
-                }}
-              >
-                READ FIELD REPORT →
+              <div className="library-card-cta">
+                <span>READ FIELD REPORT</span>
+                <span className="hover-arrow-diag library-arrow" aria-hidden="true">↗</span>
               </div>
             </div>
           </div>

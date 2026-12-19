@@ -4,7 +4,7 @@ import { Theme } from '../utils/theme';
 interface AtlasFooterProps {
   onNavigate?: (section: string) => void;
   theme?: Theme;
-  onToggleTheme?: () => void;
+  onToggleTheme?: (triggerElement?: HTMLElement | null) => void;
 }
 
 export const AtlasFooter: React.FC<AtlasFooterProps> = ({ theme, onToggleTheme }) => {
@@ -23,7 +23,7 @@ export const AtlasFooter: React.FC<AtlasFooterProps> = ({ theme, onToggleTheme }
           </a>
           <span className="footer-dot-divider" aria-hidden="true">·</span>
           <a
-            href="https://www.linkedin.com/in/tobiasare"
+            href="https://www.linkedin.com/in/tobias-arevalo-3a620627b/"
             target="_blank"
             rel="noopener noreferrer"
             className="footer-link"
@@ -48,7 +48,7 @@ export const AtlasFooter: React.FC<AtlasFooterProps> = ({ theme, onToggleTheme }
             <button
               type="button"
               className="footer-theme-toggle"
-              onClick={onToggleTheme}
+              onClick={(e) => onToggleTheme(e.currentTarget)}
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
               style={{ marginLeft: '1rem' }}
             >

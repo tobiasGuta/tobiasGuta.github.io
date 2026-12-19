@@ -40,7 +40,7 @@ export const ConnectSection: React.FC = () => {
       return;
     }
 
-    setStatus({ type: 'loading', msg: 'Transmitting message to Formspree relay...' });
+    setStatus({ type: 'loading', msg: 'Sending your message...' });
 
     try {
       const endpoint =
@@ -63,14 +63,14 @@ export const ConnectSection: React.FC = () => {
       if (res.ok) {
         setStatus({
           type: 'success',
-          msg: 'Your transmission was delivered successfully. Tobias will reply via email shortly.',
+          msg: "Message sent. Thanks for reaching out — I'll get back to you by email soon.",
         });
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
         const errorData = await res.json().catch(() => null);
         const errorMsg =
           (errorData && (errorData.error || (errorData.errors && errorData.errors.map((e: any) => e.message).join(', ')))) ||
-          'Formspree relay returned a delivery issue. Please verify your details or connect via LinkedIn.';
+          'Something went wrong sending your message. Please try again or reach out on LinkedIn.';
         setStatus({
           type: 'error',
           msg: errorMsg,
@@ -79,7 +79,7 @@ export const ConnectSection: React.FC = () => {
     } catch {
       setStatus({
         type: 'error',
-        msg: 'Network or transmission error occurred while contacting Formspree relay. Please retry or reach out directly via LinkedIn/GitHub.',
+        msg: 'Network error while sending your message. Please try again or reach out directly on LinkedIn or GitHub.',
       });
     }
   };
@@ -88,7 +88,7 @@ export const ConnectSection: React.FC = () => {
     <section id="connect" className="atlas-section" aria-label="Connect & Correspondence">
       <div className="section-head">
         <div className="section-kicker">05 // CORRESPONDENCE</div>
-        <h2 className="section-title">Initiate Transmission</h2>
+        <h2 className="section-title">Get in Touch</h2>
         <p className="section-subtitle">
           Open for collaboration on vulnerability research, tool development, security inquiries, or thoughtful discussion.
         </p>
@@ -207,7 +207,7 @@ export const ConnectSection: React.FC = () => {
               className="form-submit-btn"
               disabled={status.type === 'loading'}
             >
-              {status.type === 'loading' ? 'TRANSMITTING...' : 'DISPATCH MESSAGE ↗'}
+              {status.type === 'loading' ? 'SENDING...' : 'SEND MESSAGE ↗'}
             </button>
           </form>
         </div>
@@ -270,7 +270,7 @@ export const ConnectSection: React.FC = () => {
                 LINKEDIN
               </div>
               <a
-                href="https://www.linkedin.com/in/tobiasare"
+                href="https://www.linkedin.com/in/tobias-arevalo-3a620627b/"
                 target="_blank"
                 rel="noopener noreferrer"
                 style={{
@@ -280,7 +280,7 @@ export const ConnectSection: React.FC = () => {
                   textDecoration: 'none',
                 }}
               >
-                linkedin.com/in/tobiasare ↗
+                linkedin.com/in/tobias-arevalo-3a620627b ↗
               </a>
             </div>
 

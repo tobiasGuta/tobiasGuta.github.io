@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 
 export interface FieldInfo {
   id: 'security' | 'ai' | 'philosophy' | 'making';
@@ -59,7 +59,7 @@ const FIELDS: FieldInfo[] = [
     name: 'PHILOSOPHY',
     subtitle: 'Epistemology, Ethics of Technology & Intellectual History',
     description: 'Questions about knowledge, understanding, technology, and human experience.',
-    actionLabel: 'READ COMMONPLACE BOOK ↗',
+    actionLabel: 'EXPLORE POLYMATH RESOURCES ↗',
     cx: 114,
     cy: 326,
     labelX: 102,
@@ -341,10 +341,6 @@ export const InterestAtlas: React.FC<InterestAtlasProps> = ({ onSelectField }) =
         </svg>
       </div>
 
-      <div className="diagram-caption" aria-hidden="true">
-        A SMALL MAP OF INTERCONNECTED INTERESTS — FIG. 01
-      </div>
-
       {/* Accessible Mobile & Touch Selector Strip */}
       <div
         className="atlas-mobile-chips"
@@ -364,42 +360,6 @@ export const InterestAtlas: React.FC<InterestAtlasProps> = ({ onSelectField }) =
             {f.name}
           </button>
         ))}
-      </div>
-
-      {/* Editorial Information Panel */}
-      <div
-        className="atlas-node-drawer"
-        role="region"
-        aria-live="polite"
-        aria-label={`Selected Field: ${currentField.name}`}
-      >
-        <div className="drawer-header-meta">
-          <span className="drawer-kicker">
-            FOCUS // {currentField.name}
-          </span>
-          <span className="drawer-tag">
-            {currentField.tag}
-          </span>
-        </div>
-
-        <h3 className="drawer-title">
-          {currentField.subtitle}
-        </h3>
-
-        <p className="drawer-description">
-          "{currentField.description}"
-        </p>
-
-        <div className="drawer-actions">
-          <button
-            type="button"
-            className="drawer-action-btn"
-            onClick={() => handleFieldActivate(currentField.id)}
-            aria-label={`${currentField.actionLabel} in Tobias Portfolio`}
-          >
-            {currentField.actionLabel}
-          </button>
-        </div>
       </div>
     </div>
   );

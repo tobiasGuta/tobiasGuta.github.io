@@ -1,151 +1,30 @@
-import React, { useState } from 'react';
-
-interface Project {
-  name: string;
-  category: 'security' | 'ai' | 'tools';
-  status: 'Work in Progress' | 'Public Tool' | 'Experimental Tool';
-  statusDetail: string;
-  language: string;
-  description: string;
-  githubUrl?: string;
-}
-
-const FEATURED_PROJECTS: Project[] = [
-  {
-    name: 'Reconductor',
-    category: 'security',
-    status: 'Work in Progress',
-    statusDetail: 'Work in Progress // Active R&D',
-    language: 'Go / TypeScript',
-    description:
-      'Autonomous reconnaissance & attack surface intelligence orchestrator. Coordinates multi-stage subdomain discovery, recursive DNS permutation, active fingerprinting, and real-time diff detection for security research.',
-  },
-  {
-    name: 'DirFuzz-Mcp-Monitor',
-    category: 'security',
-    status: 'Public Tool',
-    statusDetail: 'Public Release // Open Source',
-    language: 'Go',
-    description:
-      'Memory-efficient, high-performance web security testing and directory fuzzing engine for fast local scans, manual follow-up, raw request/response inspection, and automated monitoring.',
-    githubUrl: 'https://github.com/tobiasGuta/DirFuzz-Mcp-Monitor',
-  },
-  {
-    name: 'sub-enum',
-    category: 'security',
-    status: 'Public Tool',
-    statusDetail: 'Public Release // Open Source',
-    language: 'Go',
-    description:
-      'Professional-grade automated subdomain enumeration and reconnaissance tool for bug bounty hunters and penetration testers, with a modern CLI for discovery, resolution, permutation, and verification.',
-    githubUrl: 'https://github.com/tobiasGuta/sub-enum',
-  },
-  {
-    name: 'SMB-Samba-Compliance-Audit-Tool',
-    category: 'security',
-    status: 'Public Tool',
-    statusDetail: 'Public Release // Open Source',
-    language: 'Python',
-    description:
-      'Command-line SMB/Samba compliance and audit tool built on impacket for share enumeration, permission testing, password policies, active sessions, sensitive-file spidering, and vulnerability heuristics.',
-    githubUrl: 'https://github.com/tobiasGuta/SMB-Samba-Compliance-Audit-Tool',
-  },
-  {
-    name: 'AI-Security-Lab-Runner',
-    category: 'ai',
-    status: 'Public Tool',
-    statusDetail: 'Public Release // Open Source',
-    language: 'Go',
-    description:
-      'Defensive-development local execution system in Go. Enables AI coding assistants, security-analysis agents, and automation scripts to safely execute commands inside disposable, restricted Docker environments.',
-    githubUrl: 'https://github.com/tobiasGuta/AI-Security-Lab-Runner',
-  },
-  {
-    name: 'ParamIntel',
-    category: 'security',
-    status: 'Public Tool',
-    statusDetail: 'Public Release // Open Source',
-    language: 'Go',
-    description:
-      'High-confidence HTTP parameter discovery and behavioral analysis for security research and bug bounty testing.',
-    githubUrl: 'https://github.com/tobiasGuta/ParamIntel',
-  },
-  {
-    name: 'ScopeNest',
-    category: 'tools',
-    status: 'Public Tool',
-    statusDetail: 'Public Release // Open Source',
-    language: 'Go',
-    description:
-      'Isolated browser contexts and process sandbox for security research, manual exploratory testing, and web exploit validation.',
-    githubUrl: 'https://github.com/tobiasGuta/ScopeNest',
-  },
-  {
-    name: 'GQLens',
-    category: 'security',
-    status: 'Public Tool',
-    statusDetail: 'Public Release // Open Source',
-    language: 'Kotlin',
-    description:
-      'GraphQL Attack Surface Explorer extension for Burp Suite Community, parsing introspection schemas to highlight unauthorized query nodes and access-control anomalies.',
-    githubUrl: 'https://github.com/tobiasGuta/GQLens',
-  },
-  {
-    name: 'cfunveil',
-    category: 'security',
-    status: 'Public Tool',
-    statusDetail: 'Public Release // Open Source',
-    language: 'Python',
-    description:
-      'CloudFlare Origin IP Discovery Tool for Bug Bounty Hunters. Chains several intelligence modules to uncover origin IPs hidden behind reverse proxies.',
-    githubUrl: 'https://github.com/tobiasGuta/cfunveil',
-  },
-  {
-    name: 'Docktop',
-    category: 'tools',
-    status: 'Experimental Tool',
-    statusDetail: 'Experimental // CLI',
-    language: 'Go',
-    description:
-      'A lightweight, btop-inspired terminal UI for managing Docker containers, images, networks, volumes, and MCP servers on Linux.',
-    githubUrl: 'https://github.com/tobiasGuta/Docktop',
-  },
-  {
-    name: 'firmware-researcher',
-    category: 'tools',
-    status: 'Experimental Tool',
-    statusDetail: 'Experimental // Research',
-    language: 'Go',
-    description:
-      'AI-assisted firmware vulnerability research tooling with evidence-driven static analysis and human oversight.',
-    githubUrl: 'https://github.com/tobiasGuta/firmware-researcher',
-  },
-  {
-    name: 'PrecisionPDF-MCP',
-    category: 'ai',
-    status: 'Public Tool',
-    statusDetail: 'Public Release // Open Source',
-    language: 'JavaScript',
-    description:
-      'Local PDF toolkit combining a PrecisionPDF Model Context Protocol (MCP) server for reviewable annotations with exact document search and Copilot explanations.',
-    githubUrl: 'https://github.com/tobiasGuta/PrecisionPDF-MCP',
-  },
-];
+import React, { useMemo, useState } from 'react';
+import rawProjectsData from '../../assets/data/projects.json';
+import {
+  normalizeWorkshopProjects,
+  type GitHubProjectsPayload,
+  type ProjectCategory,
+} from '../utils/githubProjects';
 
 interface WorkSectionProps {
-  categoryFilter?: 'all' | 'security' | 'ai' | 'tools';
-  onSelectCategory?: (cat: 'all' | 'security' | 'ai' | 'tools') => void;
+  categoryFilter?: 'all' | ProjectCategory;
+  onSelectCategory?: (cat: 'all' | ProjectCategory) => void;
 }
 
 export const WorkSection: React.FC<WorkSectionProps> = ({
   categoryFilter,
   onSelectCategory,
 }) => {
-  const [internalFilter, setInternalFilter] = useState<'all' | 'security' | 'ai' | 'tools'>('all');
+  const [internalFilter, setInternalFilter] = useState<'all' | ProjectCategory>('all');
+
+  const projects = useMemo(
+    () => normalizeWorkshopProjects(rawProjectsData as GitHubProjectsPayload),
+    []
+  );
 
   const filter = categoryFilter !== undefined ? categoryFilter : internalFilter;
 
-  const handleFilterChange = (cat: 'all' | 'security' | 'ai' | 'tools') => {
+  const handleFilterChange = (cat: 'all' | ProjectCategory) => {
     if (onSelectCategory) {
       onSelectCategory(cat);
     } else {
@@ -153,15 +32,29 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
     }
   };
 
-  const filtered = FEATURED_PROJECTS.filter(
-    (p) => filter === 'all' || p.category === filter
+  const filtered = useMemo(
+    () => projects.filter((p) => filter === 'all' || p.category === filter),
+    [projects, filter]
+  );
+
+  const securityCount = useMemo(
+    () => projects.filter((p) => p.category === 'security').length,
+    [projects]
+  );
+  const aiCount = useMemo(
+    () => projects.filter((p) => p.category === 'ai').length,
+    [projects]
+  );
+  const toolsCount = useMemo(
+    () => projects.filter((p) => p.category === 'tools').length,
+    [projects]
   );
 
   return (
     <section id="work" className="atlas-section" aria-label="The Work">
       <div className="section-head">
         <div className="section-kicker">02 // THE WORK</div>
-        <h2 className="section-title">The Engineering Workshop</h2>
+        <h2 className="section-title">Workshop</h2>
         <p className="section-subtitle">
           An intentional collection of security tools, autonomous execution systems, protocol auditors, and experiments.
         </p>
@@ -176,7 +69,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
           role="tab"
           aria-selected={filter === 'all'}
         >
-          ALL PURSUITS ({FEATURED_PROJECTS.length})
+          ALL PURSUITS ({projects.length})
         </button>
         <button
           type="button"
@@ -185,7 +78,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
           role="tab"
           aria-selected={filter === 'security'}
         >
-          SECURITY &amp; RECON ({FEATURED_PROJECTS.filter((p) => p.category === 'security').length})
+          SECURITY &amp; RECON ({securityCount})
         </button>
         <button
           type="button"
@@ -194,7 +87,7 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
           role="tab"
           aria-selected={filter === 'ai'}
         >
-          AI &amp; AGENTS ({FEATURED_PROJECTS.filter((p) => p.category === 'ai').length})
+          AI &amp; AGENTS ({aiCount})
         </button>
         <button
           type="button"
@@ -203,11 +96,11 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
           role="tab"
           aria-selected={filter === 'tools'}
         >
-          SYSTEMS &amp; TOOLING ({FEATURED_PROJECTS.filter((p) => p.category === 'tools').length})
+          SYSTEMS &amp; TOOLING ({toolsCount})
         </button>
       </div>
 
-      {/* Curated Work Table / List */}
+      {/* Synced GitHub Repositories List */}
       <div className="curated-work-list">
         {filtered.length === 0 ? (
           <div
@@ -240,28 +133,27 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                 margin: '0 auto',
               }}
             >
-              No projects are currently cataloged under this specific classification.
+              No public repositories are currently cataloged under this classification.
             </p>
           </div>
         ) : (
-          filtered.map((proj, idx) => (
-          <div key={idx} className="work-row">
-            <div>
-              <div
-                style={{
-                  fontFamily: 'var(--font-mono)',
-                  fontSize: '0.6875rem',
-                  color: proj.status === 'Work in Progress' ? 'var(--color-terracotta)' : 'var(--color-ink-muted)',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                  marginBottom: '0.25rem',
-                }}
-              >
-                {proj.statusDetail}
-              </div>
+          filtered.map((proj) => (
+            <div key={proj.githubUrl} className="work-row">
+              <div>
+                <div
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: '0.6875rem',
+                    color: 'var(--color-ink-muted)',
+                    letterSpacing: '0.08em',
+                    textTransform: 'uppercase',
+                    marginBottom: '0.35rem',
+                  }}
+                >
+                  {proj.statusDetail}
+                </div>
 
-              <h3 className="work-title">
-                {proj.githubUrl ? (
+                <h3 className="work-title">
                   <a
                     href={proj.githubUrl}
                     target="_blank"
@@ -270,50 +162,84 @@ export const WorkSection: React.FC<WorkSectionProps> = ({
                   >
                     {proj.name}
                   </a>
-                ) : (
-                  <span>{proj.name}</span>
-                )}
-                {proj.githubUrl && (
-                  <span style={{ fontSize: '0.85rem', color: 'var(--color-ink-muted)' }}>↗</span>
-                )}
-              </h3>
-            </div>
+                  <span
+                    aria-hidden="true"
+                    className="hover-arrow-diag work-arrow"
+                  >
+                    ↗
+                  </span>
+                </h3>
+              </div>
 
-            <div className="work-desc">{proj.description}</div>
+              <div className="work-desc">
+                <p style={{ margin: 0 }}>{proj.description}</p>
+                {proj.topics.length > 0 && (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      gap: '0.5rem',
+                      marginTop: '0.65rem',
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: '0.7rem',
+                      color: 'var(--color-ink-muted)',
+                    }}
+                  >
+                    {proj.topics.slice(0, 5).map((topic) => (
+                      <span key={topic}>#{topic}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
 
-            <div className="work-meta">
-              <div>{proj.language}</div>
-              {proj.githubUrl ? (
-                <a
-                  href={proj.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    color: 'var(--color-terracotta)',
-                    textDecoration: 'none',
-                    fontSize: '0.72rem',
-                    display: 'inline-block',
-                    marginTop: '0.35rem',
-                    borderBottom: '1px solid var(--color-terracotta)',
-                  }}
-                >
-                  VIEW REPOSITORY
-                </a>
-              ) : (
-                <span
-                  style={{
-                    color: 'var(--color-ink-muted)',
-                    fontSize: '0.72rem',
-                    display: 'inline-block',
-                    marginTop: '0.35rem',
-                  }}
-                >
-                  ACTIVE R&amp;D
-                </span>
-              )}
+              <div className="work-meta">
+                <div>{proj.language}</div>
+                {(proj.stars > 0 || proj.forks > 0) && (
+                  <div style={{ marginTop: '0.25rem', fontSize: '0.7rem' }}>
+                    {proj.stars > 0 ? `★ ${proj.stars}` : ''}
+                    {proj.stars > 0 && proj.forks > 0 ? ' · ' : ''}
+                    {proj.forks > 0 ? `⑂ ${proj.forks}` : ''}
+                  </div>
+                )}
+                <div>
+                  <a
+                    href={proj.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      color: 'var(--color-terracotta)',
+                      textDecoration: 'none',
+                      fontSize: '0.72rem',
+                      display: 'inline-block',
+                      marginTop: '0.35rem',
+                      borderBottom: '1px solid var(--color-terracotta)',
+                    }}
+                  >
+                    VIEW REPOSITORY
+                  </a>
+                </div>
+                {proj.homepageUrl && (
+                  <div>
+                    <a
+                      href={proj.homepageUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        color: 'var(--color-ink-secondary)',
+                        textDecoration: 'none',
+                        fontSize: '0.7rem',
+                        display: 'inline-block',
+                        marginTop: '0.25rem',
+                        borderBottom: '1px solid var(--color-border)',
+                      }}
+                    >
+                      LIVE SITE ↗
+                    </a>
+                  </div>
+                )}
+              </div>
             </div>
-          </div>
-        ))
+          ))
         )}
       </div>
     </section>

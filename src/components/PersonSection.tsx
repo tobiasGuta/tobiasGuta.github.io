@@ -7,14 +7,6 @@ export const PersonSection: React.FC = () => {
 
   return (
     <section id="person" className="atlas-section" aria-label="The Person">
-      <div className="section-head">
-        <div className="section-kicker">01 // THE PERSON</div>
-        <h2 className="section-title">My Mind, My Method &amp; My Path</h2>
-        <p className="section-subtitle">
-          An introduction to my background, intellectual commitments, and polymathic approach to technology.
-        </p>
-      </div>
-
       <div
         style={{
           maxWidth: '820px',
@@ -22,17 +14,7 @@ export const PersonSection: React.FC = () => {
         }}
       >
         <div>
-          <h3
-            style={{
-              fontFamily: 'var(--font-serif)',
-              fontSize: '1.5rem',
-              color: 'var(--color-ink)',
-              marginBottom: '1rem',
-              fontWeight: 500,
-            }}
-          >
-            The Investigative Mindset
-          </h3>
+          <div className="section-kicker">01 // THE PERSON</div>
           <p
             style={{
               fontSize: '1rem',

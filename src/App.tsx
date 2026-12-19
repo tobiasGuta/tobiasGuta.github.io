@@ -1,17 +1,22 @@
 import React, { useState, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { AtlasHeader } from './components/AtlasHeader';
 import { AtlasFooter } from './components/AtlasFooter';
 import { HeroSection } from './components/HeroSection';
 import { PersonSection } from './components/PersonSection';
 import { WorkSection } from './components/WorkSection';
 import { LibrarySection } from './components/LibrarySection';
-import { CommonplaceSection } from './components/CommonplaceSection';
 import { PolymathSection } from './components/PolymathSection';
 import { ConnectSection } from './components/ConnectSection';
 import { ArticleView } from './components/ArticleView';
 import { CodexBackground } from './components/CodexBackground';
 import { postsData, PostItem } from './data/postsData';
-import { Theme, getInitialTheme, applyThemeToDocument } from './utils/theme';
+import {
+  Theme,
+  getInitialTheme,
+  applyThemeToDocument,
+  runEclipseThemeTransition,
+} from './utils/theme';
 
 export const App: React.FC = () => {
   const [currentSection, setCurrentSection] = useState<string>('home');
@@ -24,8 +29,17 @@ export const App: React.FC = () => {
     applyThemeToDocument(theme);
   }, [theme]);
 
-  const handleToggleTheme = () => {
-    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  const handleToggleTheme = (triggerElement?: HTMLElement | null) => {
+    const nextTheme: Theme = theme === 'light' ? 'dark' : 'light';
+    runEclipseThemeTransition({
+      nextTheme,
+      triggerElement,
+      commitThemeState: () => {
+        flushSync(() => {
+          setTheme(nextTheme);
+        });
+      },
+    });
   };
 
   // Check URL on load and handle popstate
@@ -87,12 +101,6 @@ export const App: React.FC = () => {
         setCurrentSection('polymath');
         setTimeout(() => {
           const el = document.getElementById('polymath');
-          if (el) el.scrollIntoView({ behavior: 'smooth' });
-        }, 50);
-      } else if (target === 'commonplace' || target === 'notes' || target === 'marginalia') {
-        setCurrentSection('commonplace');
-        setTimeout(() => {
-          const el = document.getElementById('commonplace');
           if (el) el.scrollIntoView({ behavior: 'smooth' });
         }, 50);
       } else if (target === 'connect' || target === 'contact' || target === 'contact.html') {
@@ -188,7 +196,7 @@ export const App: React.FC = () => {
                   setWorkCategoryFilter('ai');
                   handleNavigate('work');
                 } else if (fieldId === 'philosophy') {
-                  handleNavigate('commonplace');
+                  handleNavigate('polymath');
                 }
               }}
             />
@@ -199,7 +207,6 @@ export const App: React.FC = () => {
             />
             <LibrarySection onSelectPost={handleSelectPost} />
             <PolymathSection />
-            <CommonplaceSection />
             <ConnectSection />
           </>
         )}

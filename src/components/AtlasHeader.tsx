@@ -5,7 +5,7 @@ interface AtlasHeaderProps {
   currentSection: string;
   onNavigate: (section: string) => void;
   theme: Theme;
-  onToggleTheme: () => void;
+  onToggleTheme: (triggerElement?: HTMLElement | null) => void;
 }
 
 export const AtlasHeader: React.FC<AtlasHeaderProps> = ({
@@ -43,8 +43,7 @@ export const AtlasHeader: React.FC<AtlasHeaderProps> = ({
     { id: 'work', label: 'THE WORK', num: '02' },
     { id: 'library', label: 'THE LIBRARY', num: '03' },
     { id: 'polymath', label: 'POLYMATH', num: '04' },
-    { id: 'commonplace', label: 'COMMONPLACE', num: '05' },
-    { id: 'connect', label: 'CONNECT ↗', num: '06' },
+    { id: 'connect', label: 'CONNECT ↗', num: '05' },
   ];
 
   return (
@@ -85,7 +84,7 @@ export const AtlasHeader: React.FC<AtlasHeaderProps> = ({
             <button
               type="button"
               className="theme-toggle-btn"
-              onClick={onToggleTheme}
+              onClick={(e) => onToggleTheme(e.currentTarget)}
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
               title={`Theme: ${theme.toUpperCase()}. Click to switch to ${theme === 'light' ? 'dark' : 'light'} mode.`}
             >
@@ -103,7 +102,7 @@ export const AtlasHeader: React.FC<AtlasHeaderProps> = ({
             <button
               type="button"
               className="theme-toggle-btn mobile-theme-btn"
-              onClick={onToggleTheme}
+              onClick={(e) => onToggleTheme(e.currentTarget)}
               aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
               title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
             >
@@ -165,7 +164,7 @@ export const AtlasHeader: React.FC<AtlasHeaderProps> = ({
                 <button
                   type="button"
                   className={`mobile-theme-pill ${theme === 'light' ? 'active' : ''}`}
-                  onClick={() => theme !== 'light' && onToggleTheme()}
+                  onClick={(e) => theme !== 'light' && onToggleTheme(e.currentTarget)}
                   role="radio"
                   aria-checked={theme === 'light'}
                 >
@@ -174,7 +173,7 @@ export const AtlasHeader: React.FC<AtlasHeaderProps> = ({
                 <button
                   type="button"
                   className={`mobile-theme-pill ${theme === 'dark' ? 'active' : ''}`}
-                  onClick={() => theme !== 'dark' && onToggleTheme()}
+                  onClick={(e) => theme !== 'dark' && onToggleTheme(e.currentTarget)}
                   role="radio"
                   aria-checked={theme === 'dark'}
                 >
