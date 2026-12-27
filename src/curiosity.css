@@ -527,38 +527,7 @@ html.theme-fallback-transition .atlas-footer {
 .hero-headline {
   font-size: clamp(3rem, 5.5vw, 4.75rem);
   margin-top: 1.25rem;
-  margin-bottom: 1.5rem;
-}
-
-.hero-intro-text {
-  font-family: var(--font-sans);
-  font-size: 1.125rem;
-  line-height: 1.65;
-  color: var(--color-ink-secondary);
-  margin-bottom: 2.25rem;
-  max-width: 520px;
-}
-
-.hero-action-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.8125rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  font-weight: 500;
-  color: var(--color-ink);
-  text-decoration: none;
-  padding-bottom: 0.35rem;
-  border-bottom: 1px solid var(--color-ink);
-  transition: color 0.15s ease, border-color 0.15s ease;
-  cursor: pointer;
-}
-
-.hero-action-link:hover {
-  color: var(--color-terracotta);
-  border-bottom-color: var(--color-terracotta);
+  margin-bottom: 0;
 }
 
 /* Knowledge Map Container */

@@ -184,7 +184,6 @@ export const App: React.FC = () => {
           <>
             <HeroSection
               onNavigate={handleNavigate}
-              onExploreClick={() => handleNavigate('person')}
               onSelectKnowledgeField={(fieldId) => {
                 if (fieldId === 'security') {
                   setWorkCategoryFilter('security');
