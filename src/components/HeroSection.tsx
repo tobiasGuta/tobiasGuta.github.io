@@ -13,105 +13,43 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   onSelectKnowledgeField,
 }) => {
   return (
-    <>
-      <section className="atlas-hero-section" aria-label="Hero Introduction">
-        <div className="hero-text-block">
-          <div className="kicker-label">
-            INDEPENDENT RESEARCHER IN THE MAKING / NYC
-          </div>
-
-          <h1 className="hero-headline editorial-title">
-            In pursuit of<br />
-            <span className="editorial-italic">how things work.</span>
-          </h1>
-
-          <p className="hero-intro-text">
-            I'm Tobias. I break things to understand how they work, build tools to understand what's possible, and follow ideas wherever they lead.
-          </p>
-
-          <button
-            type="button"
-            className="hero-action-link"
-            onClick={onExploreClick}
-            aria-label="Explore my world and work"
-            style={{ background: 'none', border: 'none', borderBottom: '1px solid var(--color-ink)' }}
-          >
-            EXPLORE MY WORLD ↗
-          </button>
+    <section className="atlas-hero-section" aria-label="Hero Introduction">
+      <div className="hero-text-block">
+        <div className="kicker-label">
+          INDEPENDENT RESEARCHER / NYC
         </div>
 
-        <InterestAtlas
-          onSelectField={(fieldId) => {
-            if (onSelectKnowledgeField) {
-              onSelectKnowledgeField(fieldId);
-            } else if (fieldId === 'security' || fieldId === 'making' || fieldId === 'ai') {
-              onNavigate('work');
-            } else if (fieldId === 'philosophy') {
-              onNavigate('polymath');
-            }
-          }}
-        />
-      </section>
+        <h1 className="hero-headline editorial-title">
+          In pursuit of<br />
+          <span className="editorial-italic">how things work.</span>
+        </h1>
 
-      {/* The Three Gateway Editorial Columns */}
-      <section className="atlas-columns-strip" aria-label="Editorial Columns">
-        <div
-          className="editorial-column-card"
-          onClick={() => onNavigate('work')}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') onNavigate('work');
-          }}
+        <p className="hero-intro-text">
+          I'm Tobias. I break things to understand how they work, build tools to understand what's possible, and follow ideas wherever they lead.
+        </p>
+
+        <button
+          type="button"
+          className="hero-action-link"
+          onClick={onExploreClick}
+          aria-label="Explore my world and work"
+          style={{ background: 'none', border: 'none', borderBottom: '1px solid var(--color-ink)' }}
         >
-          <div className="col-kicker">01 / RESEARCH &amp; BUILD</div>
-          <h2 className="col-title">
-            <span>Selected work</span>
-            <span className="hover-arrow-diag" aria-hidden="true">↗</span>
-          </h2>
-          <p className="col-desc">
-            Reconductor, security tooling, experiments and things still in progress.
-          </p>
-        </div>
+          EXPLORE MY WORLD ↗
+        </button>
+      </div>
 
-        <div
-          className="editorial-column-card"
-          onClick={() => onNavigate('polymath')}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') onNavigate('polymath');
-          }}
-        >
-          <div className="col-kicker">02 / STUDY &amp; REFERENCE</div>
-          <h2 className="col-title">
-            <span>Polymath resources</span>
-            <span className="hover-arrow-diag" aria-hidden="true">↗</span>
-          </h2>
-          <p className="col-desc">
-            Books, papers, talks, and reference links worth returning to.
-          </p>
-        </div>
-
-        <div
-          className="editorial-column-card"
-          onClick={() => onNavigate('library')}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter') onNavigate('library');
-          }}
-        >
-          <div className="col-kicker">03 / PRACTICE &amp; EXPLORE</div>
-          <h2 className="col-title">
-            <span>Field reports</span>
-            <span className="hover-arrow-diag" aria-hidden="true">↗</span>
-          </h2>
-          <p className="col-desc">
-            CTF writeups, bug bounty learning and reverse-engineering notes.
-          </p>
-        </div>
-      </section>
-    </>
+      <InterestAtlas
+        onSelectField={(fieldId) => {
+          if (onSelectKnowledgeField) {
+            onSelectKnowledgeField(fieldId);
+          } else if (fieldId === 'security' || fieldId === 'making' || fieldId === 'ai') {
+            onNavigate('work');
+          } else if (fieldId === 'philosophy') {
+            onNavigate('polymath');
+          }
+        }}
+      />
+    </section>
   );
 };

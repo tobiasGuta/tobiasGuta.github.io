@@ -108,8 +108,7 @@ body {
 html.theme-fallback-transition,
 html.theme-fallback-transition body,
 html.theme-fallback-transition .atlas-header,
-html.theme-fallback-transition .atlas-footer,
-html.theme-fallback-transition .editorial-column-card {
+html.theme-fallback-transition .atlas-footer {
   transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -514,6 +513,7 @@ html.theme-fallback-transition .editorial-column-card {
 /* Hero Section */
 .atlas-hero-section {
   padding: 4.5rem 2rem 4rem;
+  border-bottom: 1px solid var(--color-border);
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
   gap: 3.5rem;
@@ -577,87 +577,6 @@ html.theme-fallback-transition .editorial-column-card {
   aspect-ratio: 1 / 1;
 }
 
-/* Three Gateway Editorial Columns */
-.atlas-columns-strip {
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  background-color: var(--color-bg);
-}
-
-.editorial-column-card {
-  position: relative;
-  overflow: hidden;
-  padding: 2.25rem 2rem;
-  border-right: 1px solid var(--color-border);
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 190px;
-  background-color: var(--color-bg);
-  transition: background-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  cursor: pointer;
-}
-
-.editorial-column-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background-color: var(--color-terracotta);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-}
-
-.editorial-column-card:last-child {
-  border-right: none;
-}
-
-.editorial-column-card:hover,
-.editorial-column-card:focus-visible {
-  background-color: var(--color-bg-subtle);
-}
-
-.editorial-column-card:hover::before,
-.editorial-column-card:focus-visible::before {
-  transform: scaleX(1);
-}
-
-.editorial-column-card .col-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-terracotta);
-  margin-bottom: 0.875rem;
-}
-
-.editorial-column-card .col-title {
-  font-family: var(--font-serif);
-  font-size: 1.625rem;
-  font-weight: 500;
-  color: var(--color-ink);
-  margin-bottom: 0.625rem;
-  letter-spacing: -0.015em;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  transition: color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.editorial-column-card .col-desc {
-  font-family: var(--font-sans);
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--color-ink-secondary);
-}
-
 /* Precision Diagonal Arrow Glide */
 .hover-arrow-diag {
   display: inline-block;
@@ -667,12 +586,6 @@ html.theme-fallback-transition .editorial-column-card {
   will-change: transform, color;
   transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.26s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.editorial-column-card:hover .hover-arrow-diag,
-.editorial-column-card:focus-visible .hover-arrow-diag {
-  color: var(--color-terracotta);
-  transform: translate(4px, -4px);
 }
 
 /* Atlas Footer */
@@ -1391,19 +1304,6 @@ html.theme-fallback-transition .editorial-column-card {
     margin: 0 auto;
   }
 
-  .atlas-columns-strip {
-    grid-template-columns: 1fr;
-  }
-
-  .editorial-column-card {
-    border-right: none;
-    border-bottom: 1px solid var(--color-border);
-  }
-
-  .editorial-column-card:last-child {
-    border-bottom: none;
-  }
-
   .work-row {
     grid-template-columns: 1fr;
     gap: 0.5rem;
@@ -1442,10 +1342,6 @@ html.theme-fallback-transition .editorial-column-card {
 
   .atlas-hero-section {
     padding: 2.25rem 1.25rem 2.75rem;
-  }
-
-  .editorial-column-card {
-    padding: 1.75rem 1.25rem;
   }
 
   .library-grid {
@@ -1511,8 +1407,6 @@ html.theme-fallback-transition .editorial-column-card {
     scroll-behavior: auto !important;
   }
 
-  .editorial-column-card:hover .hover-arrow-diag,
-  .editorial-column-card:focus-visible .hover-arrow-diag,
   .work-row:hover .work-arrow,
   .work-row:focus-within .work-arrow,
   .library-card:hover .library-arrow,

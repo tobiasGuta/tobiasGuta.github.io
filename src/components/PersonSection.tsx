@@ -22,7 +22,7 @@ export const PersonSection: React.FC = () => {
               color: 'var(--color-ink-secondary)',
             }}
           >
-            I am an independent researcher in the making based in New York City, pursuing a Bachelor of Science in Cybersecurity (currently in my first semester). My focus spans penetration testing, web application exploitation, and autonomous AI tooling.
+            I am an independent researcher based in New York City, pursuing a Bachelor of Science in Cybersecurity (currently in my first semester). My focus spans penetration testing, web application exploitation, and autonomous AI tooling.
           </p>
         </div>
       </div>
