@@ -1,8 +1,21 @@
 {
   "owner": "tobiasGuta",
   "source": "github_api",
-  "generated_at": "2026-12-29T16:30:24.057261+00:00",
+  "generated_at": "2026-12-30T16:03:11.053211+00:00",
   "projects": [
+    {
+      "name": "ParamIntel",
+      "description": "High-confidence HTTP parameter discovery and behavioral analysis for security research and bug bounty testing.",
+      "html_url": "https://github.com/tobiasGuta/ParamIntel",
+      "homepage": null,
+      "language": "Go",
+      "topics": [],
+      "stargazers_count": 0,
+      "forks_count": 0,
+      "updated_at": "2026-12-29T20:26:47Z",
+      "fork": false,
+      "archived": false
+    },
     {
       "name": "Axiom-Suite-Public",
       "description": "Independent fork of Open Suite for inspecting HTTP and WebSocket traffic and reviewing evidence locally.",
